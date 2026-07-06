@@ -12,6 +12,7 @@ import { format } from "date-fns";
 import { getErrorMessage } from "@/utils/apiErrorsUtils";
 import { toast } from "sonner";
 import FolderImageContextMenu from "./FolderImageContextMenu";
+import { Checkbox } from "../ui/checkbox";
 const FolderImageBox = ({
   folderImage,
   imagesIds,
@@ -75,11 +76,24 @@ const FolderImageBox = ({
         >
           {/* left side */}
           <div
-            className={clsx("flex items-center gap-2", {
+            className={clsx("flex items-center gap-2 relative", {
               "flex-col": isGridView,
               "flex-row": isListView,
             })}
           >
+            {imagesIds.length ? (
+              <Checkbox
+                checked={isImageSelected}
+                onCheckedChange={() => handleSelectImage()}
+                onClick={(e) => e.stopPropagation()}
+                className={clsx(
+                  "border-2 size-3.5 border-pale-slate-2 cursor-pointer",
+                  {
+                    "absolute top-0 left-1": isGridView,
+                  },
+                )}
+              />
+            ) : null}
             <div className="bg-black/85">
               <img
                 src={folderImage.url}
@@ -90,9 +104,7 @@ const FolderImageBox = ({
                 })}
               />
             </div>
-            <h5 className="text-center md:text-base text-sm">
-              {folderImage.file_name}
-            </h5>
+            <h5 className="text-center text-sm">{folderImage.file_name}</h5>
           </div>
 
           {/* size and time in list view only */}
