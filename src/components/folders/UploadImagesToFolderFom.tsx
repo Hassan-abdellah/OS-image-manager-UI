@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import UploadInput from "../inputs/UploadInput";
 import { Button } from "../ui/button";
 import { useUploadFolderImages } from "@/hooks/useFolders";
@@ -7,13 +7,20 @@ import { getErrorMessage } from "@/utils/apiErrorsUtils";
 import UploadImagesPreview from "../folderImages/UploadImagesPreview";
 import { UploadIcon } from "lucide-react";
 import { getFileUrl } from "@/utils/imagesUtils";
-import type { modifiedFileType } from "@/types";
+import { type FileUploaderHandle, type modifiedFileType } from "@/types";
 
 const UploadImagesToFolderFom = ({ folderId }: { folderId: string }) => {
   const [isPreviewModal, setIsPreviewModal] = useState<boolean>(false);
   const [files, setFiles] = useState<modifiedFileType[]>([]);
+  const ref = useRef<FileUploaderHandle>(null);
 
+  const closePreviwModal = () => {
+    setIsPreviewModal(false);
+    ref.current?.clearFiles();
+    setFiles([]);
+  };
   const { uploadImages, isPending, progress } = useUploadFolderImages();
+
   const handleUpload = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!files?.length) return;
@@ -22,8 +29,7 @@ const UploadImagesToFolderFom = ({ folderId }: { folderId: string }) => {
         images: files.map((item) => item.file),
         folderId: folderId,
       });
-      setIsPreviewModal(false);
-      setFiles([]);
+      closePreviwModal();
       toast.success(`${files.length} Images Upload Successfully`);
     } catch (error) {
       const errorMessage = getErrorMessage(error);
@@ -45,7 +51,11 @@ const UploadImagesToFolderFom = ({ folderId }: { folderId: string }) => {
         onSubmit={handleUpload}
         id="upload-form"
       >
-        <UploadInput files={files} handleSelectFiles={handleSelectFiles} />
+        <UploadInput
+          ref={ref}
+          files={files}
+          handleSelectFiles={handleSelectFiles}
+        />
         <Button
           type="button"
           // type="submit"
@@ -63,7 +73,10 @@ const UploadImagesToFolderFom = ({ folderId }: { folderId: string }) => {
       {isPreviewModal && (
         <UploadImagesPreview
           isOpen={isPreviewModal}
-          setIsOpen={setIsPreviewModal}
+          setIsOpen={(open: boolean) => {
+            if (open) setIsPreviewModal(open);
+            closePreviwModal();
+          }}
           files={files}
           setFiles={setFiles}
           isPending={isPending}

@@ -13,7 +13,7 @@ const FoldersListLoader = () => {
         "grid-cols-1 justify-start gap-x-0 gap-y-1": isListView,
       })}
     >
-      {Array.from({ length: 25 }).map((_, i) => (
+      {Array.from({ length: 50 }).map((_, i) => (
         <div
           key={i}
           className={clsx({

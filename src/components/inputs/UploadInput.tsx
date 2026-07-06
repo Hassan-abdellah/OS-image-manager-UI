@@ -1,14 +1,16 @@
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import type { modifiedFileType } from "@/types";
-import { useEffect, useRef } from "react";
+import type { FileUploaderHandle, modifiedFileType } from "@/types";
+import { useEffect, useImperativeHandle, useRef } from "react";
 
 const UploadInput = ({
   files,
   handleSelectFiles,
+  ref,
 }: {
   files: modifiedFileType[];
   handleSelectFiles: (files: File[] | []) => void;
+  ref?: React.Ref<FileUploaderHandle>;
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -20,7 +22,10 @@ const UploadInput = ({
   useEffect(() => {
     if (!files.length) clearFiles();
   }, [files.length]);
-
+  // expose clear files to parent
+  useImperativeHandle(ref, () => ({
+    clearFiles,
+  }));
   return (
     <Field>
       <FieldLabel htmlFor="picture" className="input-label">

@@ -50,11 +50,7 @@ const FolderBox = ({ folder }: { folder: folderData }) => {
                   })}
                 />
 
-                <h5
-                  className={clsx("capitalize text-center", {
-                    "text-sm": isListView,
-                  })}
-                >
+                <h5 className="capitalize text-center text-sm">
                   {folder.name.replaceAll("_", " ")}
                 </h5>
               </div>

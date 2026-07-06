@@ -69,7 +69,7 @@ const UploadImagesPreview = ({
                 <div
                   key={`${file.file.name}-${idx}`}
                   className={clsx(
-                    "w-26 h-26 rounded-md cursor-pointer border-2 transition-colors duration-150 relative",
+                    "w-26 h-26 aspect-square shrink-0 rounded-md cursor-pointer border-2 transition-colors duration-150 relative",
                     {
                       "border-destructive": isExceedsLimit,
                       "border-foreground": isFileSelected,
@@ -81,7 +81,7 @@ const UploadImagesPreview = ({
                   <img
                     src={file.url}
                     alt={file.file.name}
-                    className="w-full h-full rounded-md object-cover"
+                    className="w-full h-full rounded-md object-cover block"
                   />
 
                   <Button
