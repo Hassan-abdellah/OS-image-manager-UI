@@ -16,11 +16,13 @@ import { Checkbox } from "../ui/checkbox";
 const FolderImageBox = ({
   folderImage,
   imagesIds,
-  setImagesIds,
+  handleSelectImage,
+  isImageSelected,
 }: {
   folderImage: imageData;
   imagesIds: string[];
-  setImagesIds: (ids: string[] | []) => void;
+  handleSelectImage: (imageId: string) => void;
+  isImageSelected: (imageId: string) => boolean;
 }) => {
   const { isGridView, isListView } = useDisplay();
 
@@ -37,19 +39,6 @@ const FolderImageBox = ({
       toast.error(errorMessage);
     }
   }, [folderImage.id, deleteImage]);
-
-  const handleSelectImage = useCallback(() => {
-    const imageId = folderImage.id;
-    setImagesIds(
-      imagesIds.includes(imageId)
-        ? imagesIds.filter((item: string) => item !== imageId)
-        : [...imagesIds, imageId],
-    );
-  }, [folderImage.id, imagesIds, setImagesIds]);
-
-  const isImageSelected: boolean = useMemo(() => {
-    return imagesIds.includes(folderImage.id);
-  }, [folderImage.id, imagesIds]);
 
   const imageSize = useMemo(() => {
     const { value, unit } = getSizeWithUnit(folderImage.size);
@@ -70,7 +59,7 @@ const FolderImageBox = ({
               "md:flex-row md:items-center flex-col items-start gap-x-2 gap-y-4 p-2":
                 isListView,
               "bg-platinum dark:bg-black/90   shadow-xs shadow-border":
-                isImageSelected,
+                isImageSelected(folderImage.id),
             },
           )}
         >
@@ -83,8 +72,8 @@ const FolderImageBox = ({
           >
             {imagesIds.length ? (
               <Checkbox
-                checked={isImageSelected}
-                onCheckedChange={() => handleSelectImage()}
+                checked={isImageSelected(folderImage.id)}
+                onCheckedChange={() => handleSelectImage(folderImage.id)}
                 onClick={(e) => e.stopPropagation()}
                 className={clsx(
                   "border-2 size-3.5 border-pale-slate-2 cursor-pointer",
@@ -121,7 +110,7 @@ const FolderImageBox = ({
         {/* Context Menu Body */}
         <FolderImageContextMenu
           image={folderImage}
-          handleSelectClick={() => handleSelectImage()}
+          handleSelectClick={() => handleSelectImage(folderImage.id)}
           handleDeleteClick={() => setIsDeleteModal(true)}
         />
       </ContextMenu>
