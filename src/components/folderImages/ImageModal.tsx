@@ -68,7 +68,7 @@ const ImageModal = ({
       <DialogContent
         showCloseButton={false}
         aria-describedby={currentImage?.file_name}
-        className="h-screen sm:max-w-full max-w-full bg-black/10 p-0"
+        className="h-full sm:max-w-full max-w-full bg-black/10 p-0"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") {
             handleNextClick();
