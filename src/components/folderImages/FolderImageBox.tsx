@@ -58,7 +58,7 @@ const FolderImageBox = ({
               "flex-col gap-1 max-w-37.5 py-2 items-center": isGridView,
               "md:flex-row md:items-center flex-col items-start gap-x-2 gap-y-4 p-2":
                 isListView,
-              "bg-platinum dark:bg-black/90   shadow-xs shadow-border":
+              "bg-platinum dark:bg-black/90 shadow-xs shadow-border":
                 isImageSelected(folderImage.id),
             },
           )}
